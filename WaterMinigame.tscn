@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://4b1omsuwchk2"]
+
+[ext_resource type="Script" uid="uid://diwsxnia2sjk" path="res://water_minigame.gd" id="1_lafqo"]
+[ext_resource type="Texture2D" uid="uid://dqrjs4rcmahno" path="res://sink.png" id="2_iyt3n"]
+[ext_resource type="Texture2D" uid="uid://iftjlkfke3p3" path="res://cold_tab2.png" id="3_iyt3n"]
+[ext_resource type="Texture2D" uid="uid://cnclxww0kkg1f" path="res://hot_tab2.png" id="4_4tq0o"]
+[ext_resource type="AudioStream" uid="uid://cam25x7jacwqf" path="res://sounds/water/zhivye-zvuki-shum-vody-iz-krana-1.ogg" id="5_4tq0o"]
+
+[node name="WaterMinigame" type="Node2D" unique_id=1732986938 groups=["minigame"]]
+script = ExtResource("1_lafqo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1632390448]
+
+[node name="BackgroundOverlay" type="ColorRect" parent="." unique_id=313618779]
+offset_right = 1175.0
+offset_bottom = 706.0
+color = Color(0.174626, 0.17462596, 0.17462596, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1097763521]
+position = Vector2(580.00006, 347)
+scale = Vector2(1.0335969, 0.8333333)
+texture = ExtResource("2_iyt3n")
+
+[node name="ColdTap" type="Node2D" parent="." unique_id=1072657166]
+position = Vector2(355.15, 141.05)
+scale = Vector2(2.12, 2.12)
+
+[node name="Sprite" type="Sprite2D" parent="ColdTap" unique_id=1036444822]
+position = Vector2(-1.0000076, -3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_iyt3n")
+
+[node name="HotTap" type="Node2D" parent="." unique_id=1501520609]
+position = Vector2(798.97, 137.93)
+scale = Vector2(2.12, 2.12)
+
+[node name="Sprite" type="Sprite2D" parent="HotTap" unique_id=1641900229]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_4tq0o")
+
+[node name="WaterSound" type="AudioStreamPlayer" parent="." unique_id=1737809271]
+stream = ExtResource("5_4tq0o")
+volume_db = 15.0
+parameters/looping = true

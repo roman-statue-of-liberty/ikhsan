@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ccjsy1olmcse3"]
+
+[ext_resource type="Script" uid="uid://thng3tmi2x28" path="res://dialouge_box.gd" id="1_rh14k"]
+
+[node name="UI" type="CanvasLayer" unique_id=1309663934]
+layer = 3
+
+[node name="DialogueBox" type="Control" parent="." unique_id=1221083697 groups=["dialogue_box"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rh14k")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="DialogueBox" unique_id=1078804650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextLabel" type="RichTextLabel" parent="DialogueBox" unique_id=1502875493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+
+[node name="Timer" type="Timer" parent="DialogueBox" unique_id=12967116]
+wait_time = 0.05

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bhofbt800jwfp"]
+
+[ext_resource type="Script" uid="uid://ctqgjgc7j7yv8" path="res://Kitchen.gd" id="1_eqcb7"]
+[ext_resource type="Texture2D" uid="uid://b17mw5qmod3ja" path="res://wmremove-transformed.png" id="2_pvymr"]
+[ext_resource type="Texture2D" uid="uid://bulad2fsfmimh" path="res://Gemini_Generated_Image_cqn4oocqn4oocqn4.png" id="3_i5ktm"]
+[ext_resource type="PackedScene" uid="uid://bpvhxvyyhli3u" path="res://Player.tscn" id="4_fn2rm"]
+[ext_resource type="Script" uid="uid://cq8w2nxuphohj" path="res://NewTransitionDoor.gd" id="5_eqcb7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcobm"]
+size = Vector2(60, 475.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_781an"]
+size = Vector2(1631, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shjfu"]
+size = Vector2(148, 475)
+
+[node name="Kitchen" type="Node2D" unique_id=878865078]
+script = ExtResource("1_eqcb7")
+
+[node name="wall2" type="StaticBody2D" parent="." unique_id=16030336]
+position = Vector2(99, -75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall2" unique_id=669405030]
+position = Vector2(1069, 228)
+shape = SubResource("RectangleShape2D_bcobm")
+
+[node name="Background" type="Node2D" parent="." unique_id=2134646015]
+scale = Vector2(0.72, 0.54)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=268343032]
+position = Vector2(695.83325, 355.5555)
+scale = Vector2(0.9, 0.866)
+texture = ExtResource("2_pvymr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Sprite2D" unique_id=1878138210]
+z_index = -1
+position = Vector2(-0.94374573, 135.33617)
+scale = Vector2(0.969, 1.345)
+texture = ExtResource("3_i5ktm")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background/Sprite2D" unique_id=109877569]
+z_index = -1
+position = Vector2(-1.7133789, 64.15088)
+scale = Vector2(0.974, 1.798)
+texture = ExtResource("3_i5ktm")
+
+[node name="CharacterBody2D" parent="." unique_id=21706700 instance=ExtResource("4_fn2rm")]
+position = Vector2(60, 239.23)
+
+[node name="Camera2D" parent="CharacterBody2D" index="2" unique_id=1259823329]
+zoom = Vector2(1.4, 1.4)
+limit_left = 2
+limit_top = -55
+limit_right = 999
+limit_bottom = 434
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=164150890]
+
+[node name="FromMain" type="Marker2D" parent="SpawnPoints" unique_id=2089338628]
+position = Vector2(57, 240)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1426409817]
+position = Vector2(99, -75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1305277759]
+position = Vector2(561, 435)
+shape = SubResource("RectangleShape2D_781an")
+
+[node name="wall" type="StaticBody2D" parent="." unique_id=1180055696]
+position = Vector2(3, -74)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall" unique_id=533585406]
+position = Vector2(-134, 225)
+shape = SubResource("RectangleShape2D_bcobm")
+
+[node name="ExitToMain" type="Area2D" parent="." unique_id=830673351]
+script = ExtResource("5_eqcb7")
+target_scene = "uid://cqrtwpu8e52d"
+exit_marker = "from_kitchen"
+check_lenses = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToMain" unique_id=1665140517]
+position = Vector2(-65, 152)
+shape = SubResource("RectangleShape2D_shjfu")
+
+[node name="ExitTimer" type="Timer" parent="ExitToMain" unique_id=1449581707]
+wait_time = 2.0
+one_shot = true
+
+[editable path="CharacterBody2D"]

@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cqrtwpu8e52d"]
+
+[ext_resource type="Script" uid="uid://btavmf8aik72y" path="res://main.gd" id="1_272bh"]
+[ext_resource type="Texture2D" uid="uid://bulad2fsfmimh" path="res://Gemini_Generated_Image_cqn4oocqn4oocqn4.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ccjsy1olmcse3" path="res://interface.tscn" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bh6lnh6i7cion" path="res://BedsideTable.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bpvhxvyyhli3u" path="res://Player.tscn" id="3_h2yge"]
+[ext_resource type="Shader" uid="uid://defubg3men6dc" path="res://blur.gdshader" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cq8w2nxuphohj" path="res://NewTransitionDoor.gd" id="6_272bh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lquwl"]
+shader = ExtResource("4_1bvp3")
+shader_parameter/blur_amount = 2.5
+shader_parameter/distortion_strength = 0.004
+shader_parameter/chromatic_offset = 0.01
+shader_parameter/vignette_intensity = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(1631, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(148, 475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
+size = Vector2(60, 475.5)
+
+[node name="Main" type="Node2D" unique_id=2109683442]
+z_index = -10
+script = ExtResource("1_272bh")
+
+[node name="UI" parent="." unique_id=1309663934 instance=ExtResource("1_lquwl")]
+
+[node name="PostProcess" type="CanvasLayer" parent="." unique_id=1147401376]
+
+[node name="ColorRect" type="ColorRect" parent="PostProcess" unique_id=98480565 groups=["post_process"]]
+visible = false
+material = SubResource("ShaderMaterial_lquwl")
+offset_left = -299.0
+offset_top = -62.0
+offset_right = 1415.0
+offset_bottom = 675.0
+mouse_filter = 2
+
+[node name="World" type="Node2D" parent="." unique_id=1612091171]
+light_mask = 2
+visibility_layer = 2
+
+[node name="Floor" type="StaticBody2D" parent="World" unique_id=1576044757]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor" unique_id=957184374]
+position = Vector2(559, 462)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Player" parent="World" unique_id=945292415 groups=["player"] instance=ExtResource("3_h2yge")]
+z_index = 1
+position = Vector2(1066.83, 336.38)
+
+[node name="Camera2D" parent="World/Player" index="2" unique_id=1259823329]
+limit_left = -90
+limit_top = 2
+limit_right = 1230
+limit_bottom = 556
+
+[node name="BedsideTable" parent="World" unique_id=1131903974 instance=ExtResource("2_0xm2m")]
+position = Vector2(29.84, 373)
+
+[node name="TransitionArea" type="Area2D" parent="World" unique_id=329218282]
+script = ExtResource("6_272bh")
+target_scene = "uid://bhgfxp6jgahnb"
+exit_marker = "from_main"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TransitionArea" unique_id=284895265]
+position = Vector2(-163, 227.5)
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Timer" type="Timer" parent="World/TransitionArea" unique_id=1720389281]
+wait_time = 2.0
+one_shot = true
+
+[node name="wall" type="StaticBody2D" parent="World" unique_id=765115239]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/wall" unique_id=1761427670]
+position = Vector2(-270, 228)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="wall2" type="StaticBody2D" parent="World" unique_id=376897367]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/wall2" unique_id=85687539]
+position = Vector2(1383, 206.75)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="ToKitchenArea" type="Area2D" parent="World" unique_id=144292243]
+position = Vector2(1471, -18)
+script = ExtResource("6_272bh")
+target_scene = "uid://bhofbt800jwfp"
+exit_marker = "from_main"
+check_washed = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ToKitchenArea" unique_id=1721268334]
+position = Vector2(-163, 227.5)
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Timer" type="Timer" parent="World/ToKitchenArea" unique_id=169366018]
+wait_time = 2.0
+one_shot = true
+
+[node name="Background" type="Node2D" parent="." unique_id=1990538404]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=83552287]
+z_index = -1
+position = Vector2(568, 305)
+texture = ExtResource("1_ig7tw")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=396868860]
+
+[node name="DefualtSpawn" type="Marker2D" parent="SpawnPoints" unique_id=703300491]
+position = Vector2(1066, 325)
+
+[node name="FromBathroom" type="Marker2D" parent="SpawnPoints" unique_id=942810745]
+position = Vector2(-53, 347)
+
+[node name="FromKitchen" type="Marker2D" parent="SpawnPoints" unique_id=1674688832]
+position = Vector2(1184, 335)
+
+[editable path="World/Player"]

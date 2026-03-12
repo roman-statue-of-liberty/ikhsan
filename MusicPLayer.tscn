@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ca6f1vhdd7usd"]
+
+[ext_resource type="Script" uid="uid://boo4i8u6xiecg" path="res://MusicPlayer.gd" id="1_ajldi"]
+[ext_resource type="AudioStream" uid="uid://v0nu7csb7exu" path="res://sounds/music/Chamber_of_Whispers.ogg" id="2_ajldi"]
+
+[node name="MusicPLayer" type="Node" unique_id=23149481]
+script = ExtResource("1_ajldi")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1861977697]
+process_mode = 3
+stream = ExtResource("2_ajldi")
+volume_db = -3.832
+autoplay = true

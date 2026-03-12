@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bh6lnh6i7cion"]
+
+[ext_resource type="Script" uid="uid://c1sk4sn18krfh" path="res://bedside_table.gd" id="1_qsh8h"]
+[ext_resource type="Texture2D" uid="uid://difwt7lqmipkb" path="res://Gemini_Generated_Image_risv2orisv2orisv (1).png" id="2_472id"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tis1r"]
+size = Vector2(668, 653)
+
+[node name="BedsideTable" type="Area2D" unique_id=1131903974]
+scale = Vector2(0.13, 0.13)
+script = ExtResource("1_qsh8h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667748030]
+position = Vector2(-1, -6.5)
+shape = SubResource("RectangleShape2D_tis1r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1397597834]
+texture = ExtResource("2_472id")

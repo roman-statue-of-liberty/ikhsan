@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://th1iasc446ly"]
+
+[ext_resource type="PackedScene" uid="uid://th1iasc446ly" path="res://bedside_table.tscn" id="1_0p56n"]
+
+[node name="Node2D" unique_id=797681355 instance=ExtResource("1_0p56n")]
+
+[node name="StaticBody2D" parent="." index="0" unique_id=457759547]
+visible = false
+
+[node name="CharacterBody2D" parent="." index="1" unique_id=509706088]
+visible = false
+
+[node name="StaticBody2D2" parent="." index="2" unique_id=1757229025]
+visible = false

@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bhgfxp6jgahnb"]
+
+[ext_resource type="Texture2D" uid="uid://dnfw10jd7foo8" path="res://bathroom.jpg" id="1_ect4i"]
+[ext_resource type="Script" uid="uid://cufocmfemwxa" path="res://bathroom.gd" id="1_iyxh2"]
+[ext_resource type="PackedScene" uid="uid://bpvhxvyyhli3u" path="res://Player.tscn" id="2_6aq8q"]
+[ext_resource type="PackedScene" uid="uid://ccjsy1olmcse3" path="res://interface.tscn" id="2_iyxh2"]
+[ext_resource type="Script" uid="uid://ub5y04dgmn0o" path="res://sink_interaction.gd" id="5_618us"]
+[ext_resource type="PackedScene" uid="uid://4b1omsuwchk2" path="res://WaterMinigame.tscn" id="5_l20ly"]
+[ext_resource type="Script" uid="uid://cq8w2nxuphohj" path="res://NewTransitionDoor.gd" id="6_vtfgw"]
+[ext_resource type="Script" uid="uid://drcrcyxnvfi0o" path="res://door_info.gd" id="7_hwn3p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyxh2"]
+size = Vector2(1193, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l20ly"]
+size = Vector2(149.81006, 264)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_618us"]
+size = Vector2(136, 365)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwn3p"]
+size = Vector2(60, 383)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtfgw"]
+size = Vector2(60, 475.5)
+
+[node name="Bathroom" type="Node2D" unique_id=805637702 groups=["bathroom_scene"]]
+script = ExtResource("1_iyxh2")
+
+[node name="UI" parent="." unique_id=1309663934 instance=ExtResource("2_iyxh2")]
+
+[node name="Player" parent="." unique_id=21706700 instance=ExtResource("2_6aq8q")]
+position = Vector2(920.67, 254)
+
+[node name="Camera2D" parent="Player" index="2" unique_id=1259823329]
+process_mode = 3
+limit_left = 10
+limit_top = -50
+limit_right = 980
+limit_bottom = 435
+
+[node name="Background" type="Node2D" parent="." unique_id=1361650211]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=599626841]
+z_index = -10
+position = Vector2(-82, -62.000008)
+scale = Vector2(1.1513672, 1.172811)
+texture = ExtResource("1_ect4i")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=828123301]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=335664755]
+position = Vector2(520.5, 384)
+shape = SubResource("RectangleShape2D_iyxh2")
+
+[node name="SinkArea" type="Area2D" parent="." unique_id=352278849]
+script = ExtResource("5_618us")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SinkArea" unique_id=344913931]
+position = Vector2(513.5, 246)
+shape = SubResource("RectangleShape2D_l20ly")
+
+[node name="ExitArea" type="Area2D" parent="." unique_id=670225027]
+script = ExtResource("6_vtfgw")
+target_scene = "uid://cqrtwpu8e52d"
+exit_marker = "from_bathroom"
+check_lenses = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=1848507003]
+position = Vector2(1051, 191.5)
+shape = SubResource("RectangleShape2D_618us")
+
+[node name="ExitTimer" type="Timer" parent="ExitArea" unique_id=1480885478]
+wait_time = 2.0
+one_shot = true
+
+[node name="WaterMinigame" parent="." unique_id=1732986938 instance=ExtResource("5_l20ly")]
+visible = false
+position = Vector2(184, -26)
+scale = Vector2(0.6, 0.6)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="." unique_id=134990653]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBlocker" unique_id=1989176389]
+position = Vector2(1009, 174)
+shape = SubResource("RectangleShape2D_hwn3p")
+
+[node name="DoorInfoArea" type="Area2D" parent="." unique_id=1211887185]
+visible = false
+position = Vector2(512.81, 0)
+script = ExtResource("7_hwn3p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorInfoArea" unique_id=536388768]
+position = Vector2(526.09503, 246)
+shape = SubResource("RectangleShape2D_l20ly")
+
+[node name="wall" type="StaticBody2D" parent="." unique_id=566848849]
+position = Vector2(3, -74)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall" unique_id=1639674311]
+position = Vector2(-108, 232)
+shape = SubResource("RectangleShape2D_vtfgw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="wall" unique_id=424313379]
+position = Vector2(1140, 228)
+shape = SubResource("RectangleShape2D_vtfgw")
+
+[editable path="Player"]
